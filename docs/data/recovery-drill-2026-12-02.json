@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "startedAt": "2026-12-02T14:31:26.868Z",
+  "snapshotCapturedAt": "2026-12-02T14:31:56.069Z",
+  "readyAt": "2026-12-02T14:31:58.407Z",
+  "finishedAt": "2026-12-02T14:32:05.837Z",
+  "source": "Hosted Cloudflare API SQLite-backed Durable Object",
+  "target": "Separate access-protected Cloudflare Worker and Durable Object",
+  "productionRestoredInPlace": false,
+  "recoveryTimeMs": 2000,
+  "provisioningAndRecoveryTimeMs": 31539,
+  "checkpointAgeAtReadinessMs": 2338,
+  "knownSyntheticTailWritesNotRecovered": 1,
+  "checks": {
+    "isolatedEndpointsProtected": true,
+    "encryptedBackupRoundTrip": true,
+    "fullSnapshotDigest": true,
+    "exactIdempotentRetry": true,
+    "privateResultAndOwnership": true,
+    "unauthorizedAndCrossAccountDenied": true,
+    "receiptPreserved": true,
+    "proofPreservedAndIndependentlyVerified": true,
+    "postSnapshotWithdrawalReconciled": true,
+    "postCheckpointWriteAbsentAsExpected": true,
+    "credentialRegistryAndRevocationsPreserved": true
+  },
+  "cleanup": {
+    "bridge": "deleted",
+    "target": "deleted"
+  },
+  "encryptedBackup": {
+    "cipher": "AES-256-GCM",
+    "roundTripVerified": true,
+    "keyStoredSeparately": true
+  },
+  "limitations": [
+    "One measured drill, not an RTO or RPO guarantee.",
+    "Writes after the captured checkpoint require replay or a newer backup.",
+    "Reconcile post-checkpoint proof withdrawals and credential revocations before promotion.",
+    "Backup key is stored separately on the same operator machine; offsite key custody remains to be configured.",
+    "Source is the hosted API Durable Object; the website D1 database is outside this API drill."
+  ]
+}
