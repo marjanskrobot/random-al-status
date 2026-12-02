@@ -1,7 +1,5 @@
 name: External API monitoring
 on:
-  schedule:
-    - cron: '2-57/5 * * * *'
   workflow_dispatch:
     inputs:
       alert_test:

@@ -5,7 +5,7 @@
 </style></head><body><main>
 <header><div><a href="https://random.al">random.al</a><h1>Private-draw checks</h1></div><div class="state" id="state">Checking observations…</div></header>
 <p><a href="https://stats.uptimerobot.com/6oyw93AD8t">Public service status and incidents on UptimeRobot</a></p>
-<p class="muted">External health and private-draw checks from GitHub-hosted runners. This page is hosted on GitHub Pages, separately from the API.</p>
+<p class="muted">Private-draw checks run in a separate Cloudflare Worker every five minutes. UptimeRobot checks availability and freshness from outside Cloudflare. This metrics page is hosted on GitHub Pages.</p>
 <p id="notice">Loading the recorded observations. If this page cannot load fresh data, API availability is unknown.</p>
 <section id="metrics" hidden><div class="stats" id="stats"></div><p class="muted" id="coverage"></p><h2>Recent observed latency</h2><p class="muted">Successful HTTP response latency in milliseconds. One scheduled observation every five minutes; scheduling can be delayed.</p><div id="chart"></div><div class="legend"><span>Health response</span><span>Private integer draw</span></div><h2>Latest checks</h2><div class="table-scroll"><table><thead><tr><th>Observation (UTC)</th><th>Health</th><th>Private draw</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table></div></section>
 <section id="incidents" hidden><h2>Incidents</h2><div id="incident-list"></div></section>
@@ -16,7 +16,7 @@ const $=id=>document.getElementById(id);const utc=value=>new Date(value).toISOSt
 function text(tag,value){const el=document.createElement(tag);el.textContent=value;return el;}
 function latency(value){return Number.isFinite(value)?value+' ms':'Unknown';}
 async function load(){try{
-const response=await fetch('./data/status.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();const latest=data.observations.at(-1);if(!latest)throw Error();const stale=Date.now()-Date.parse(latest.observedAt)>900000;
+const response=await fetch('https://monitor.random.al/data/status.json',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();const latest=data.observations.at(-1);if(!latest)throw Error();const stale=Date.now()-Date.parse(latest.observedAt)>900000;
 $('state').textContent=stale?'Monitoring data stale':latest.overall===true?'All checks passing':latest.overall===false?'API check failure':'Monitoring inconclusive';
 $('notice').textContent=(stale?'Current API availability is unknown. ':'')+'Last observed '+utc(latest.observedAt)+'. History begins '+utc(data.summary.since)+'. No earlier history is implied.';
 $('metrics').hidden=false;$('stats').replaceChildren();for(const[label,value]of [['Observed checks passing',data.summary.measuredAvailability===null?'Unknown':(data.summary.measuredAvailability*100).toFixed(2)+'%'],['Health p95',latency(data.summary.healthLatency?.p95Ms)],['Private draw p95',latency(data.summary.drawLatency?.p95Ms)]]){const div=document.createElement('div');div.className='stat';div.append(text('strong',value),text('span',label));$('stats').append(div);}

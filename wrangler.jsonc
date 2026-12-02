@@ -1,9 +1,14 @@
 {
   "name":"random-al-private-monitor",
   "account_id":"4cf4e785755949c2f0a61d2f3b532b69",
-  "main":"uptime-readiness.mjs",
+  "main":"scheduled-worker.mjs",
   "compatibility_date":"2026-11-16",
+  "compatibility_flags":["nodejs_compat"],
   "workers_dev":true,
+  "routes":[{"pattern":"monitor.random.al","custom_domain":true}],
   "preview_urls":false,
-  "observability":{"enabled":false}
+  "observability":{"enabled":false},
+  "triggers":{"crons":["*/5 * * * *"]},
+  "durable_objects":{"bindings":[{"name":"MONITOR_STATE","class_name":"PrivateMonitorState"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["PrivateMonitorState"]}]
 }
