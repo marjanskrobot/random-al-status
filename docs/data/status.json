@@ -35,33 +35,51 @@
         "privateAccess": true
       },
       "overall": true
+    },
+    {
+      "observedAt": "2026-12-02T14:41:56.037Z",
+      "source": "GitHub-hosted Linux runner",
+      "health": {
+        "available": true,
+        "httpStatus": 200,
+        "latencyMs": 755
+      },
+      "privateDraw": {
+        "available": true,
+        "httpStatus": 200,
+        "latencyMs": 216,
+        "replay": true,
+        "exactRetry": true,
+        "privateAccess": true
+      },
+      "overall": true
     }
   ],
   "incidents": [],
   "alertTests": [],
   "summary": {
     "since": "2026-12-02T14:28:21.101Z",
-    "latestAt": "2026-12-02T14:33:13.289Z",
+    "latestAt": "2026-12-02T14:41:56.037Z",
     "state": "operational",
     "measuredAvailability": 1,
-    "knownChecks": 2,
-    "passedChecks": 2,
+    "knownChecks": 3,
+    "passedChecks": 3,
     "unknownChecks": 0,
-    "expectedSlots": 2,
-    "observedSlots": 2,
-    "missingSlots": 0,
+    "expectedSlots": 4,
+    "observedSlots": 3,
+    "missingSlots": 1,
     "healthLatency": {
-      "samples": 2,
-      "medianMs": 427,
-      "p95Ms": 736
+      "samples": 3,
+      "medianMs": 736,
+      "p95Ms": 755
     },
     "drawLatency": {
-      "samples": 2,
+      "samples": 3,
       "medianMs": 237,
       "p95Ms": 250
     }
   },
-  "generatedAt": "2026-12-02T14:33:14.749Z",
+  "generatedAt": "2026-12-02T14:41:57.317Z",
   "schedule": {
     "intervalSeconds": 300,
     "staleAfterSeconds": 900,
