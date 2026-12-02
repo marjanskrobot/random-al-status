@@ -1,0 +1,27 @@
+{
+  "outcome": [
+    99,
+    17,
+    60
+  ],
+  "count": 3,
+  "min": 1,
+  "max": 100,
+  "serverSeed": "published-synthetic-unit-seed",
+  "cursor": 0,
+  "nonce": 0,
+  "params": {
+    "clientSeed": "synthetic-monitor-unit",
+    "count": 3,
+    "min": 1,
+    "max": 100
+  },
+  "clientSeed": "synthetic-monitor-unit",
+  "endpoint": "ints",
+  "algorithm": "hmac-sha256-v1",
+  "serverHash": "10573bf01aa2852ec9fdafc824c4f65d662a73fcc7c14170c8edb59ff4fec49b",
+  "shortId": "synthetic123",
+  "privacyVersion": 2,
+  "permalink": null,
+  "created": 1796212800000
+}

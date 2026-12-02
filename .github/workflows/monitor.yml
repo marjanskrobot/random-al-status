@@ -1,0 +1,57 @@
+name: External API monitoring
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      alert_test:
+        description: Send and resolve a clearly labelled operator alert test
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency:
+  group: external-monitor
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Observe API health, private generation, replay, retries and ownership
+        id: probe
+        continue-on-error: true
+        env:
+          RANDOM_MONITOR_API_KEY: ${{ secrets.RANDOM_MONITOR_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          MONITOR_ALERT_TEST: ${{ inputs.alert_test }}
+        run: node monitor.mjs
+      - name: Publish measured observations and incidents
+        run: |
+          git config user.name 'Random.al monitoring'
+          git config user.email 'monitoring@users.noreply.github.com'
+          git add docs/data
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record external API observation'
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: docs
+          retention-days: 1
+      - name: Deploy independently hosted status page
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Signal failed API observation
+        if: steps.probe.outcome == 'failure'
+        run: exit 1
