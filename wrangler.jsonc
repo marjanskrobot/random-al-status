@@ -1,0 +1,9 @@
+{
+  "name":"random-al-private-monitor",
+  "account_id":"4cf4e785755949c2f0a61d2f3b532b69",
+  "main":"uptime-readiness.mjs",
+  "compatibility_date":"2026-11-16",
+  "workers_dev":true,
+  "preview_urls":false,
+  "observability":{"enabled":false}
+}

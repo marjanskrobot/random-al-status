@@ -32,6 +32,7 @@ state.summary=summarize(state.observations);
 state.generatedAt=new Date().toISOString();
 state.schedule={intervalSeconds:300,staleAfterSeconds:900,source:'GitHub Actions',note:'Scheduled runs may be delayed or missed. Measurements are sampled checks, not continuous uptime.'};
 await writeFile(directory+'/status.json',JSON.stringify(state,null,2)+'\n');
+await writeFile(directory+'/latest.json',JSON.stringify(observation,null,2)+'\n');
 console.log(JSON.stringify({observedAt:observation.observedAt,overall:observation.overall,health:observation.health,privateDraw:observation.privateDraw,reason:observation.reason??null}));
 // Persist the failed observation and incident before a workflow can signal failure.
 if(observation.overall!==true)process.exitCode=2;
