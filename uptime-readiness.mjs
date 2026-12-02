@@ -6,7 +6,7 @@ export async function readiness(request,{fetcher=fetch,now=Date.now}={}){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{...headers,Allow:'GET, HEAD'}});
   let status='monitor_unavailable',observedAt=null;
   try{
-    const response=await fetcher(source,{headers:{Accept:'application/json','Cache-Control':'no-cache'},signal:AbortSignal.timeout(10000),redirect:'error'});
+    const response=await fetcher(source,{headers:{Accept:'application/json','Cache-Control':'no-cache'},signal:AbortSignal.timeout(10000),redirect:'manual',cache:'no-cache'});
     if(response.status===200){
       const body=await response.text();if(body.length>65536)throw new Error('Observation exceeds limit.');
       const latest=JSON.parse(body),at=Date.parse(latest.observedAt);
