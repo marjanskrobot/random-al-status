@@ -7,7 +7,7 @@ let state;try { state=JSON.parse(await readFile(directory+'/status.json','utf8')
 const observation=await probe({key:process.env.RANDOM_MONITOR_API_KEY});
 state.observations.push(observation);
 state.observations=state.observations.filter(o=>Date.parse(o.observedAt)>Date.now()-30*86400000);
-const repo=process.env.GITHUB_REPOSITORY;
+const repo=process.env.GITHUB_ALERTS_ENABLED === 'true' ? process.env.GITHUB_REPOSITORY : null;
 function issue(title,body) {
   // Alert text is fixed operational metadata, never API inputs, receipts or keys.
   const output=execFileSync('gh',['issue','create','--repo',repo,'--title',title,'--body',body,'--assignee','marjanskrobot'],{encoding:'utf8'}).trim();
