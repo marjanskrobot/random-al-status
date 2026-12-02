@@ -1,0 +1,53 @@
+{
+  "observations": [
+    {
+      "observedAt": "2026-12-02T14:28:21.101Z",
+      "source": "GitHub-hosted Linux runner",
+      "health": {
+        "available": true,
+        "httpStatus": 200,
+        "latencyMs": 427
+      },
+      "privateDraw": {
+        "available": true,
+        "httpStatus": 200,
+        "latencyMs": 237,
+        "replay": true,
+        "exactRetry": true,
+        "privateAccess": true
+      },
+      "overall": true
+    }
+  ],
+  "incidents": [],
+  "alertTests": [],
+  "summary": {
+    "since": "2026-12-02T14:28:21.101Z",
+    "latestAt": "2026-12-02T14:28:21.101Z",
+    "state": "operational",
+    "measuredAvailability": 1,
+    "knownChecks": 1,
+    "passedChecks": 1,
+    "unknownChecks": 0,
+    "expectedSlots": 1,
+    "observedSlots": 1,
+    "missingSlots": 0,
+    "healthLatency": {
+      "samples": 1,
+      "medianMs": 427,
+      "p95Ms": 427
+    },
+    "drawLatency": {
+      "samples": 1,
+      "medianMs": 237,
+      "p95Ms": 237
+    }
+  },
+  "generatedAt": "2026-12-02T14:28:22.190Z",
+  "schedule": {
+    "intervalSeconds": 300,
+    "staleAfterSeconds": 900,
+    "source": "GitHub Actions",
+    "note": "Scheduled runs may be delayed or missed. Measurements are sampled checks, not continuous uptime."
+  }
+}
